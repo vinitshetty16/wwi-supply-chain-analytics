@@ -57,6 +57,7 @@ StockItemHoldings is loaded in full every day even though it has LastEditedWhen,
 | --- | --- | --- | --- |
 | dim_date | Calendar day | Generated, financial year starts 1 November | All |
 | dim_stock_item | Stock item | StockItems, StockGroups, StockItemStockGroups, Colors, PackageTypes | 1, 4, 5 |
+| dim_stock_group | Stock group | StockGroups | 4 |
 | dim_customer | Customer | Customers, CustomerCategories, BuyingGroups, Cities, StateProvinces, Countries | 3, 4 |
 | dim_supplier | Supplier | Suppliers, SupplierCategories, supplier contracts workbook | 2 |
 | dim_sales_territory | Sales territory | Distinct StateProvinces.SalesTerritory | 4 |
