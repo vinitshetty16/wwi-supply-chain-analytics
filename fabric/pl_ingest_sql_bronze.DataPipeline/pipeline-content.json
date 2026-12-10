@@ -1,0 +1,241 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "batchCount": 4,
+          "items": {
+            "value": "@pipeline().parameters.tables",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "SqlServerSource",
+                  "sqlReaderQuery": {
+                    "value": "@item().source_query",
+                    "type": "Expression"
+                  },
+                  "partitionOption": "None",
+                  "queryTimeout": "02:00:00",
+                  "datasetSettings": {
+                    "type": "SqlServerTable",
+                    "typeProperties": {
+                      "database": "WideWorldImporters"
+                    },
+                    "schema": [],
+                    "externalReferences": {
+                      "connection": "43db72f8-6347-40f2-96ae-7be921c042ab"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "LakehouseTableSink",
+                  "tableActionOption": "OverwriteSchema",
+                  "applyVOrder": false,
+                  "enableTimestampNtz": false,
+                  "partitionOption": "None",
+                  "datasetSettings": {
+                    "type": "LakehouseTable",
+                    "typeProperties": {
+                      "schema": "dbo",
+                      "table": {
+                        "value": "@item().target_table",
+                        "type": "Expression"
+                      }
+                    },
+                    "schema": [],
+                    "linkedService": {
+                      "name": "lh_bronze",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "30537f00-39e6-a641-4ac5-af4f970af17e",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Tables"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "translator": {
+                  "type": "TabularTranslator",
+                  "typeConversion": true,
+                  "typeConversionSettings": {
+                    "allowDataTruncation": true,
+                    "treatBooleanAsNumber": false
+                  }
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "copy_sql_to_bronze",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "foreach_table",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "tables": {
+        "type": "array",
+        "defaultValue": [
+          {
+            "schema_name": "Application",
+            "table_name": "Cities",
+            "target_table": "application_cities",
+            "load_type": "full",
+            "source_query": "SELECT [CityID], [CityName], [StateProvinceID], [LatestRecordedPopulation], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Application].[Cities]"
+          },
+          {
+            "schema_name": "Application",
+            "table_name": "Countries",
+            "target_table": "application_countries",
+            "load_type": "full",
+            "source_query": "SELECT [CountryID], [CountryName], [FormalName], [IsoAlpha3Code], [IsoNumericCode], [CountryType], [LatestRecordedPopulation], [Continent], [Region], [Subregion], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Application].[Countries]"
+          },
+          {
+            "schema_name": "Application",
+            "table_name": "StateProvinces",
+            "target_table": "application_state_provinces",
+            "load_type": "full",
+            "source_query": "SELECT [StateProvinceID], [StateProvinceCode], [StateProvinceName], [CountryID], [SalesTerritory], [LatestRecordedPopulation], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Application].[StateProvinces]"
+          },
+          {
+            "schema_name": "Purchasing",
+            "table_name": "PurchaseOrderLines",
+            "target_table": "purchasing_purchase_order_lines",
+            "load_type": "incremental",
+            "source_query": "SELECT [PurchaseOrderLineID], [PurchaseOrderID], [StockItemID], [OrderedOuters], [Description], [ReceivedOuters], [PackageTypeID], [ExpectedUnitPricePerOuter], [LastReceiptDate], [IsOrderLineFinalized], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Purchasing].[PurchaseOrderLines]"
+          },
+          {
+            "schema_name": "Purchasing",
+            "table_name": "PurchaseOrders",
+            "target_table": "purchasing_purchase_orders",
+            "load_type": "incremental",
+            "source_query": "SELECT [PurchaseOrderID], [SupplierID], [OrderDate], [DeliveryMethodID], [ContactPersonID], [ExpectedDeliveryDate], [SupplierReference], [IsOrderFinalized], [Comments], [InternalComments], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Purchasing].[PurchaseOrders]"
+          },
+          {
+            "schema_name": "Purchasing",
+            "table_name": "SupplierCategories",
+            "target_table": "purchasing_supplier_categories",
+            "load_type": "full",
+            "source_query": "SELECT [SupplierCategoryID], [SupplierCategoryName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Purchasing].[SupplierCategories]"
+          },
+          {
+            "schema_name": "Purchasing",
+            "table_name": "Suppliers",
+            "target_table": "purchasing_suppliers",
+            "load_type": "full",
+            "source_query": "SELECT [SupplierID], [SupplierName], [SupplierCategoryID], [PrimaryContactPersonID], [AlternateContactPersonID], [DeliveryMethodID], [DeliveryCityID], [PostalCityID], [SupplierReference], [BankAccountName], [BankAccountBranch], [BankAccountCode], [BankAccountNumber], [BankInternationalCode], [PaymentDays], [InternalComments], [PhoneNumber], [FaxNumber], [WebsiteURL], [DeliveryAddressLine1], [DeliveryAddressLine2], [DeliveryPostalCode], [PostalAddressLine1], [PostalAddressLine2], [PostalPostalCode], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Purchasing].[Suppliers]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "BuyingGroups",
+            "target_table": "sales_buying_groups",
+            "load_type": "full",
+            "source_query": "SELECT [BuyingGroupID], [BuyingGroupName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[BuyingGroups]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "CustomerCategories",
+            "target_table": "sales_customer_categories",
+            "load_type": "full",
+            "source_query": "SELECT [CustomerCategoryID], [CustomerCategoryName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[CustomerCategories]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "Customers",
+            "target_table": "sales_customers",
+            "load_type": "full",
+            "source_query": "SELECT [CustomerID], [CustomerName], [BillToCustomerID], [CustomerCategoryID], [BuyingGroupID], [PrimaryContactPersonID], [AlternateContactPersonID], [DeliveryMethodID], [DeliveryCityID], [PostalCityID], [CreditLimit], [AccountOpenedDate], [StandardDiscountPercentage], [IsStatementSent], [IsOnCreditHold], [PaymentDays], [PhoneNumber], [FaxNumber], [DeliveryRun], [RunPosition], [WebsiteURL], [DeliveryAddressLine1], [DeliveryAddressLine2], [DeliveryPostalCode], [PostalAddressLine1], [PostalAddressLine2], [PostalPostalCode], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[Customers]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "InvoiceLines",
+            "target_table": "sales_invoice_lines",
+            "load_type": "incremental",
+            "source_query": "SELECT [InvoiceLineID], [InvoiceID], [StockItemID], [Description], [PackageTypeID], [Quantity], [UnitPrice], [TaxRate], [TaxAmount], [LineProfit], [ExtendedPrice], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[InvoiceLines]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "Invoices",
+            "target_table": "sales_invoices",
+            "load_type": "incremental",
+            "source_query": "SELECT [InvoiceID], [CustomerID], [BillToCustomerID], [OrderID], [DeliveryMethodID], [ContactPersonID], [AccountsPersonID], [SalespersonPersonID], [PackedByPersonID], [InvoiceDate], [CustomerPurchaseOrderNumber], [IsCreditNote], [CreditNoteReason], [Comments], [DeliveryInstructions], [InternalComments], [TotalDryItems], [TotalChillerItems], [DeliveryRun], [RunPosition], [ReturnedDeliveryData], [ConfirmedDeliveryTime], [ConfirmedReceivedBy], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[Invoices]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "OrderLines",
+            "target_table": "sales_order_lines",
+            "load_type": "incremental",
+            "source_query": "SELECT [OrderLineID], [OrderID], [StockItemID], [Description], [PackageTypeID], [Quantity], [UnitPrice], [TaxRate], [PickedQuantity], [PickingCompletedWhen], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[OrderLines]"
+          },
+          {
+            "schema_name": "Sales",
+            "table_name": "Orders",
+            "target_table": "sales_orders",
+            "load_type": "incremental",
+            "source_query": "SELECT [OrderID], [CustomerID], [SalespersonPersonID], [PickedByPersonID], [ContactPersonID], [BackorderOrderID], [OrderDate], [ExpectedDeliveryDate], [CustomerPurchaseOrderNumber], [IsUndersupplyBackordered], [Comments], [DeliveryInstructions], [InternalComments], [PickingCompletedWhen], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Sales].[Orders]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "Colors",
+            "target_table": "warehouse_colors",
+            "load_type": "full",
+            "source_query": "SELECT [ColorID], [ColorName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[Colors]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "PackageTypes",
+            "target_table": "warehouse_package_types",
+            "load_type": "full",
+            "source_query": "SELECT [PackageTypeID], [PackageTypeName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[PackageTypes]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "StockGroups",
+            "target_table": "warehouse_stock_groups",
+            "load_type": "full",
+            "source_query": "SELECT [StockGroupID], [StockGroupName], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[StockGroups]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "StockItemHoldings",
+            "target_table": "warehouse_stock_item_holdings",
+            "load_type": "full",
+            "source_query": "SELECT [StockItemID], [QuantityOnHand], [BinLocation], [LastStocktakeQuantity], [LastCostPrice], [ReorderLevel], [TargetStockLevel], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[StockItemHoldings]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "StockItems",
+            "target_table": "warehouse_stock_items",
+            "load_type": "full",
+            "source_query": "SELECT [StockItemID], [StockItemName], [SupplierID], [ColorID], [UnitPackageID], [OuterPackageID], [Brand], [Size], [LeadTimeDays], [QuantityPerOuter], [IsChillerStock], [Barcode], [TaxRate], [UnitPrice], [RecommendedRetailPrice], [TypicalWeightPerUnit], [MarketingComments], [InternalComments], [Photo], [CustomFields], [Tags], [SearchDetails], [LastEditedBy], [ValidFrom], [ValidTo], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[StockItems]"
+          },
+          {
+            "schema_name": "Warehouse",
+            "table_name": "StockItemStockGroups",
+            "target_table": "warehouse_stock_item_stock_groups",
+            "load_type": "full",
+            "source_query": "SELECT [StockItemStockGroupID], [StockItemID], [StockGroupID], [LastEditedBy], [LastEditedWhen], SYSUTCDATETIME() AS loaded_at, 'wwi_sqlserver' AS source_system FROM [Warehouse].[StockItemStockGroups]"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "df_ingest_excel_bronze"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f0c711bc-7c87-a83e-48ec-4ba90b06c705"
+  }
+}

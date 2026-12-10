@@ -1,0 +1,52 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "df_ingest_excel_bronze",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "gatewayObjectId": "5c2ef34f-7784-4f5a-b2a0-ddd88d9a1edf",
+  "queriesMetadata": {
+    "excel_sales_budget": {
+      "queryId": "898eb5e4-2ddd-43c8-bd07-7a25421933a5",
+      "queryName": "excel_sales_budget",
+      "loadEnabled": false
+    },
+    "excel_sales_budget_DataDestination": {
+      "queryId": "217d2ea6-c675-40e1-83ef-1b5b22d05867",
+      "queryName": "excel_sales_budget_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "excel_supplier_contracts": {
+      "queryId": "58448470-3863-4d5a-a9aa-02db393fc84d",
+      "queryName": "excel_supplier_contracts",
+      "loadEnabled": false
+    },
+    "excel_supplier_contracts_DataDestination": {
+      "queryId": "3a8dd50c-68b5-457f-9cad-322cfa656391",
+      "queryName": "excel_supplier_contracts_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "C:\\WWI_Share\\supplier_contracts.xlsx",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"5c2ef34f-7784-4f5a-b2a0-ddd88d9a1edf\",\"DatasourceId\":\"5c8d070b-98a0-430d-9098-c0c073d33194\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"5c2ef34f-7784-4f5a-b2a0-ddd88d9a1edf\",\"DatasourceId\":\"c2dd8849-c1fd-4b79-9154-c530984f906e\"}"
+    },
+    {
+      "path": "C:\\WWI_Share\\sales_budget.xlsx",
+      "kind": "File",
+      "connectionId": "{\"ClusterId\":\"5c2ef34f-7784-4f5a-b2a0-ddd88d9a1edf\",\"DatasourceId\":\"687f2204-8b48-4821-acae-a1c8d8273c85\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}
