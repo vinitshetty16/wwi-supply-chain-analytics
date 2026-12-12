@@ -9,9 +9,10 @@ shared excel_supplier_contracts = let
   #"Added custom" = Table.AddColumn(#"Changed column type", "loaded_at", each DateTimeZone.RemoveZone(DateTimeZone.UtcNow())),
   #"Changed column type 1" = Table.TransformColumnTypes(#"Added custom", {{"loaded_at", type datetime}}),
   #"Added custom 1" = Table.AddColumn(#"Changed column type 1", "source_system", each "excel_share"),
-  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom 1", {{"source_system", type text}})
+  #"Changed column type 2" = Table.TransformColumnTypes(#"Added custom 1", {{"source_system", type text}}),
+  #"Removed blank rows" = Table.SelectRows(#"Changed column type 2", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
 in
-  #"Changed column type 2";
+  #"Removed blank rows";
 shared excel_supplier_contracts_DataDestination = let
   Pattern = Lakehouse.Contents([HierarchicalNavigation = true, EnableVorder = true, OutputMetadataRefresh = true, CreateNavigationProperties = false, EnableFolding = false]),
   Navigation_1 = Pattern{[workspaceId = "ea2995f4-dc7a-45a3-af2d-dec430fe9342"]}[Data],
