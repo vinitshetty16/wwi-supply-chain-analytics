@@ -15,6 +15,7 @@ One row per calendar day, from 1 January 2013 to 31 December 2027.
 | day_name | string | Monday to Sunday |
 | is_weekend | boolean | True on Saturday and Sunday |
 | month_start_date | date | First day of the month |
+| month_number | int | 1 for January through 12 for December. Sorts month names correctly in Power BI. |
 | month_name | string | January to December |
 | calendar_year | int | Calendar year |
 | fiscal_year | int | WWI financial year, ending 31 October |
