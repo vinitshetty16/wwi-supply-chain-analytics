@@ -232,3 +232,59 @@ save(fact_sales_budget, "fact_sales_budget")
 # Builds the Gold star schema in lh_gold from lh_silver (ticket #14).
 # Order: dim_date, then dimensions (surrogate keys, Unknown = -1), then facts (key lookups, derived fields from the mapping).
 # Full rebuild each run. Row counts of each fact must equal its Silver source.
+
+# CELL ********************
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+snapshot_date = datetime.now(ZoneInfo("Australia/Melbourne")).date()
+snapshot_key = int(snapshot_date.strftime("%Y%m%d"))
+
+# Average daily units sold per item over the 90 days up to the snapshot date
+demand = spark.sql(f"""
+    SELECT f.stock_item_key, SUM(f.quantity) / 90.0 AS avg_daily_units_90d
+    FROM fact_sales f
+    JOIN dim_date d ON f.invoice_date_key = d.date_key
+    WHERE d.date > date_sub(DATE'{snapshot_date}', 90) AND d.date <= DATE'{snapshot_date}'
+    GROUP BY f.stock_item_key
+""")
+
+snapshot = (s("warehouse_stock_item_holdings")
+    .join(item_keys.select("stock_item_id", "stock_item_key"), "stock_item_id", "left")
+    .join(demand, "stock_item_key", "left")
+    .select(F.lit(snapshot_key).alias("snapshot_date_key"),
+            F.coalesce("stock_item_key", F.lit(-1)).alias("stock_item_key"),
+            "quantity_on_hand", "reorder_level", "target_stock_level", "last_cost_price",
+            (F.col("quantity_on_hand") * F.col("last_cost_price")).alias("stock_value"),
+            F.coalesce("avg_daily_units_90d", F.lit(0)).alias("avg_daily_units_90d"),
+            F.when(F.col("avg_daily_units_90d") > 0,
+                   F.col("quantity_on_hand") / F.col("avg_daily_units_90d")).alias("days_of_cover"),
+            (F.col("quantity_on_hand") < F.col("reorder_level")).alias("is_below_reorder"),
+            (F.col("quantity_on_hand") > F.col("target_stock_level")).alias("is_overstocked")))
+
+# Replace only today's rows, so re-running the same day never duplicates
+if spark.catalog.tableExists("fact_stock_snapshot"):
+    (snapshot.write.mode("overwrite")
+        .option("replaceWhere", f"snapshot_date_key = {snapshot_key}")
+        .saveAsTable("fact_stock_snapshot"))
+else:
+    snapshot.write.mode("overwrite").saveAsTable("fact_stock_snapshot")
+
+display(spark.sql("""
+    SELECT snapshot_date_key,
+           COUNT(*) AS items,
+           SUM(CASE WHEN is_below_reorder THEN 1 ELSE 0 END) AS below_reorder,
+           SUM(CASE WHEN days_of_cover < 14 THEN 1 ELSE 0 END) AS at_risk_under_14_days,
+           SUM(CASE WHEN is_overstocked THEN 1 ELSE 0 END) AS overstocked,
+           ROUND(SUM(stock_value), 2) AS total_stock_value
+    FROM fact_stock_snapshot
+    GROUP BY snapshot_date_key
+"""))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
