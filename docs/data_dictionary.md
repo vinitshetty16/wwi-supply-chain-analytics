@@ -183,3 +183,28 @@ Written in full once built under ticket #16. Shown in the report in Title Case.
 | Items Below Reorder Level | Count of items below their reorder level on the latest snapshot day |
 | Overstock Value | Stock value above target level on the latest snapshot day |
 | On Time Delivery % | Received purchase order lines that were not late, divided by all received lines |
+
+## Measures (sm_supply_chain)
+
+| Measure | Folder | Definition | Format |
+|---|---|---|---|
+| Total Sales | Sales | Sum of sales amount ex tax | Currency |
+| Gross Profit | Sales | Sum of profit | Currency |
+| Gross Margin % | Sales | Gross Profit / Total Sales | % 1 dp |
+| Units Sold | Sales | Sum of quantity sold | Whole number |
+| Sales Budget | Budget | Sum of budget; blank when filtered by item or customer (budget grain is territory and month) | Currency |
+| Sales vs Budget | Budget | Total Sales minus Sales Budget | Currency |
+| Sales vs Budget % | Budget | Sales vs Budget / Sales Budget | % 1 dp |
+| Stock Value | Stock | Stock value on latest snapshot day | Currency |
+| Items at Risk | Stock | Items under 14 days of cover on latest snapshot | Whole number |
+| Items Below Reorder Level | Stock | Items below reorder level on latest snapshot | Whole number |
+| Overstock Value | Stock | Value of stock above target level on latest snapshot | Currency |
+| Days of Cover | Stock | Quantity on hand / average daily units (90 days) | Decimal 1 dp |
+| Backorder Value | Orders | Sum of backorder value | Currency |
+| Open Order Lines | Orders | Order lines with open quantity above 0 | Whole number |
+| On Time Delivery % | Suppliers | Received lines not late / received lines, by receipt date | % 1 dp |
+| Late Deliveries | Suppliers | Received lines after expected delivery date, by receipt date | Whole number |
+| DQ Last Run | Data Quality | Latest data quality run time (UTC) | dd mmm yyyy hh:nn |
+| DQ Checks Failed | Data Quality | Checks not passed in latest run; blank means zero | Whole number |
+
+Stock measures are semi additive. They use the latest snapshot day only and must never be summed across dates.
