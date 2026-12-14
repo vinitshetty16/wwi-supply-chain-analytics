@@ -1,0 +1,125 @@
+table dim_date
+	lineageTag: c8bd43a4-699a-4b91-abfb-311377af4ea2
+	sourceLineageTag: [dbo].[dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c58acee4-c236-412b-95d2-4edea0e1785f
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: 0ffde1d6-244e-4587-8d14-8698bc8a5cbc
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: c1568d30-0d9e-415e-be3e-34641f85244b
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3072580-d0e6-4d9e-afd4-4edb75314f57
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 499997c0-d329-4b32-828b-ff680ca94497
+		sourceLineageTag: month_start_date
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: adbf48ea-c8b2-4b5b-af84-495da33b9733
+		sourceLineageTag: month_number
+		summarizeBy: none
+		sourceColumn: month_number
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: 696e6a57-2bdd-4005-843a-d6d7cccdbefa
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e04f7ab-976c-4491-9278-26f6f589607d
+		sourceLineageTag: calendar_year
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ef33f72-0e3b-4899-8650-a331e2e7015e
+		sourceLineageTag: fiscal_year
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column fiscal_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 825a3757-19e1-4659-9e0e-1be63066903c
+		sourceLineageTag: fiscal_month_number
+		summarizeBy: none
+		sourceColumn: fiscal_month_number
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

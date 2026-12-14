@@ -1,0 +1,33 @@
+table dim_sales_territory
+	lineageTag: 228889eb-09f7-4415-ab45-ae6e5c271e8e
+	sourceLineageTag: [dbo].[dim_sales_territory]
+
+	column sales_territory_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50c19204-2f19-4159-b7ff-c9d94b3567d4
+		sourceLineageTag: sales_territory_key
+		summarizeBy: none
+		sourceColumn: sales_territory_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_territory
+		dataType: string
+		lineageTag: 1092e688-f9d8-4a0e-86f5-e746c71b2747
+		sourceLineageTag: sales_territory
+		summarizeBy: none
+		sourceColumn: sales_territory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sales_territory = entity
+		mode: directLake
+		source
+			entityName: dim_sales_territory
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

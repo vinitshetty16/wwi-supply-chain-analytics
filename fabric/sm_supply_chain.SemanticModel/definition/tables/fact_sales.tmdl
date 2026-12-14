@@ -1,0 +1,185 @@
+table fact_sales
+	lineageTag: 582a834f-54bc-4eae-bcbe-17d258d28a91
+	sourceLineageTag: [dbo].[fact_sales]
+
+	measure 'Total Sales' = SUM ( fact_sales[sales_amount_ex_tax] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Sales
+		lineageTag: 78ac30a4-16f5-4fb2-b639-d2968032832f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = SUM ( fact_sales[profit] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Sales
+		lineageTag: ca8eac71-4b72-4a4a-9d08-647a1e307f6d
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Total Sales] )
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Sales
+		lineageTag: 02813a2f-590f-436e-b595-f5d1f41fd6a1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+	measure 'Units Sold' = SUM ( fact_sales[quantity] )
+		formatString: 0
+		displayFolder: Sales
+		lineageTag: 11330ba6-08fa-4f1e-bf38-f5f9a21c0aa5
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	column invoice_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 86b8b88e-6c95-457d-b040-99123f99a3b6
+		sourceLineageTag: invoice_id
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column invoice_line_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 62520673-e70b-489b-b9ab-8875d93bba03
+		sourceLineageTag: invoice_line_id
+		summarizeBy: none
+		sourceColumn: invoice_line_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column invoice_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 56cc81e8-e91e-466c-8d22-b4de523c07aa
+		sourceLineageTag: invoice_date_key
+		summarizeBy: none
+		sourceColumn: invoice_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d61be2a1-29ef-427f-a636-056fe0d497d9
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a6705a9-9d72-4c16-ae10-3e36050f1cc0
+		sourceLineageTag: stock_item_key
+		summarizeBy: none
+		sourceColumn: stock_item_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 21bb6d96-e37c-49dd-bf26-2a2a0e181ec6
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 9c8ce2b8-65a0-47c4-b5b6-d4ae9d171bc2
+		sourceLineageTag: unit_price
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_amount
+		dataType: double
+		lineageTag: 56c95570-dc5c-4647-9547-1ea0105f748d
+		sourceLineageTag: tax_amount
+		summarizeBy: sum
+		sourceColumn: tax_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_amount
+		dataType: double
+		lineageTag: 211a3990-431e-459e-a028-df95c3346649
+		sourceLineageTag: sales_amount
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_amount_ex_tax
+		dataType: double
+		lineageTag: 6b5247ff-80c9-4bf5-ac9e-4ca76b84bb93
+		sourceLineageTag: sales_amount_ex_tax
+		summarizeBy: sum
+		sourceColumn: sales_amount_ex_tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: d1c66664-23fb-4ab5-bf10-af8cc4fb0dd4
+		sourceLineageTag: profit
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

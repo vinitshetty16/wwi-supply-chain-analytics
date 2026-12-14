@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "name": "log_data_quality",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/log_data_quality",
+        "itemId": "3f353794-702c-83a8-4876-17ff52fa3f95",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "Lakehouse"
+      }
+    }
+  }
+]

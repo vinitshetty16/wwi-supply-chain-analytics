@@ -1,0 +1,218 @@
+table fact_stock_snapshot
+	lineageTag: 869a02ca-471c-4631-936d-177c4b48686e
+	sourceLineageTag: [dbo].[fact_stock_snapshot]
+
+	measure 'Stock Value' =
+			
+			VAR LatestDay = MAX ( fact_stock_snapshot[snapshot_date_key] )
+			RETURN
+			    CALCULATE ( SUM ( fact_stock_snapshot[stock_value] ),
+			                fact_stock_snapshot[snapshot_date_key] = LatestDay )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Stock
+		lineageTag: 02095dc7-0ad3-47aa-8a30-58cb6d1bc8e3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Items at Risk' =
+			
+			VAR LatestDay = MAX ( fact_stock_snapshot[snapshot_date_key] )
+			RETURN
+			    CALCULATE ( COUNTROWS ( fact_stock_snapshot ),
+			                fact_stock_snapshot[snapshot_date_key] = LatestDay,
+			                fact_stock_snapshot[days_of_cover] < 14 )
+		formatString: 0
+		displayFolder: Stock
+		lineageTag: b0f28d95-b283-4d2f-a10b-01466835eb37
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Items Below Reorder Level' =
+			
+			VAR LatestDay = MAX ( fact_stock_snapshot[snapshot_date_key] )
+			RETURN
+			    CALCULATE ( COUNTROWS ( fact_stock_snapshot ),
+			                fact_stock_snapshot[snapshot_date_key] = LatestDay,
+			                fact_stock_snapshot[is_below_reorder] = TRUE () )
+		formatString: 0
+		displayFolder: Stock
+		lineageTag: f15f8d40-6a33-494f-afea-a9bc97c12a9b
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Overstock Value' =
+			
+			VAR LatestDay = MAX ( fact_stock_snapshot[snapshot_date_key] )
+			RETURN
+			    CALCULATE (
+			        SUMX ( fact_stock_snapshot,
+			               ( fact_stock_snapshot[quantity_on_hand] - fact_stock_snapshot[target_stock_level] )
+			                 * fact_stock_snapshot[last_cost_price] ),
+			        fact_stock_snapshot[snapshot_date_key] = LatestDay,
+			        fact_stock_snapshot[is_overstocked] = TRUE () )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Stock
+		lineageTag: d92660ab-c05f-4a30-b221-bd5738ea3f4e
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Days of Cover' =
+			
+			VAR LatestDay = MAX ( fact_stock_snapshot[snapshot_date_key] )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( fact_stock_snapshot[quantity_on_hand] ),
+			                         SUM ( fact_stock_snapshot[avg_daily_units_90d] ) ),
+			                fact_stock_snapshot[snapshot_date_key] = LatestDay )
+		formatString: 0.0
+		displayFolder: Stock
+		lineageTag: 19508b66-b859-48aa-a605-4fd41fa10862
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	column snapshot_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f599dcb5-97da-416c-80db-f5c0152a72e6
+		sourceLineageTag: snapshot_date_key
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18415e3f-8271-4bb3-acc9-8cadf3a4652b
+		sourceLineageTag: stock_item_key
+		summarizeBy: none
+		sourceColumn: stock_item_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_on_hand
+		dataType: int64
+		formatString: 0
+		lineageTag: fe3b76c5-dc2d-454c-95b5-111782e823e6
+		sourceLineageTag: quantity_on_hand
+		summarizeBy: sum
+		sourceColumn: quantity_on_hand
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 07aee3cb-0c99-47b8-b605-476b5ac294f4
+		sourceLineageTag: reorder_level
+		summarizeBy: sum
+		sourceColumn: reorder_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_stock_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e975304-1826-4acb-892f-3b71df53c27b
+		sourceLineageTag: target_stock_level
+		summarizeBy: sum
+		sourceColumn: target_stock_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_cost_price
+		dataType: double
+		lineageTag: 363b948e-af4a-4a69-8d0a-ae62e2431c61
+		sourceLineageTag: last_cost_price
+		summarizeBy: sum
+		sourceColumn: last_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stock_value
+		dataType: double
+		lineageTag: ffb26ff7-a7c5-49c6-b1de-23fbcbdd6909
+		sourceLineageTag: stock_value
+		summarizeBy: sum
+		sourceColumn: stock_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_daily_units_90d
+		dataType: double
+		lineageTag: a7959fae-a1bc-4a17-a5a9-5d23643d6457
+		sourceLineageTag: avg_daily_units_90d
+		summarizeBy: sum
+		sourceColumn: avg_daily_units_90d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column days_of_cover
+		dataType: double
+		lineageTag: 5b3d23c1-5734-45a8-93b3-e216b452b204
+		sourceLineageTag: days_of_cover
+		summarizeBy: sum
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_below_reorder
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 624042d0-f510-4741-b7cb-6b74a3a79f9c
+		sourceLineageTag: is_below_reorder
+		summarizeBy: none
+		sourceColumn: is_below_reorder
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_overstocked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aee97af3-adcc-49f3-a587-989eac0c7c4f
+		sourceLineageTag: is_overstocked
+		summarizeBy: none
+		sourceColumn: is_overstocked
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_stock_snapshot = entity
+		mode: directLake
+		source
+			entityName: fact_stock_snapshot
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

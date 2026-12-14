@@ -1,0 +1,181 @@
+table fact_purchases
+	lineageTag: 6d6cbfd4-8720-4c86-beff-a9e005388643
+	sourceLineageTag: [dbo].[fact_purchases]
+
+	measure 'On Time Delivery %' =
+			
+			VAR Received =
+			    CALCULATE ( COUNTROWS ( fact_purchases ),
+			                NOT ISBLANK ( fact_purchases[is_late] ),
+			                USERELATIONSHIP ( fact_purchases[last_receipt_date_key], dim_date[date_key] ) )
+			VAR Late = [Late Deliveries]
+			RETURN DIVIDE ( Received - Late, Received )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Suppliers
+		lineageTag: 6a914957-1378-49d8-9474-6daa61aba7bf
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Late Deliveries' =
+			
+			CALCULATE ( COUNTROWS ( fact_purchases ),
+			            fact_purchases[is_late] = TRUE (),
+			            USERELATIONSHIP ( fact_purchases[last_receipt_date_key], dim_date[date_key] ) )
+		formatString: 0
+		displayFolder: Suppliers
+		lineageTag: 18192aee-ae91-4a03-8fdf-3835537da2b4
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	column purchase_order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c5fda039-8f40-457f-ba38-ea3497b935c8
+		sourceLineageTag: purchase_order_id
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column purchase_order_line_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4eb4eb0d-4ede-4e77-ba60-8184f5e753dc
+		sourceLineageTag: purchase_order_line_id
+		summarizeBy: none
+		sourceColumn: purchase_order_line_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 793db270-1e0e-4f0c-8114-5803cc50bcda
+		sourceLineageTag: order_date_key
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_delivery_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f03ebd54-952d-4706-beb0-e35b5b2cafdf
+		sourceLineageTag: expected_delivery_date_key
+		summarizeBy: sum
+		sourceColumn: expected_delivery_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_receipt_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 992f54a7-d3ef-4eb4-ac81-676abd9656e5
+		sourceLineageTag: last_receipt_date_key
+		summarizeBy: sum
+		sourceColumn: last_receipt_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e75a347-6cf5-4d2f-aa22-7959a42a9d8d
+		sourceLineageTag: supplier_key
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22b3e672-6fef-493c-9ff4-ab5448773761
+		sourceLineageTag: stock_item_key
+		summarizeBy: none
+		sourceColumn: stock_item_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_outers
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ede4cb4-b8b4-412c-8b03-5496bafe25c8
+		sourceLineageTag: ordered_outers
+		summarizeBy: sum
+		sourceColumn: ordered_outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_outers
+		dataType: int64
+		formatString: 0
+		lineageTag: 963b9d0b-1484-4b09-8e72-9914b7e1cf52
+		sourceLineageTag: received_outers
+		summarizeBy: sum
+		sourceColumn: received_outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e757076-82ed-45fd-b373-9bfce9d4698e
+		sourceLineageTag: ordered_units
+		summarizeBy: sum
+		sourceColumn: ordered_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_finalized
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 25954472-782f-48cf-ad7a-56149a1877e7
+		sourceLineageTag: is_finalized
+		summarizeBy: none
+		sourceColumn: is_finalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73e78062-0a09-49fc-ab1d-977f2e812418
+		sourceLineageTag: is_late
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_purchases = entity
+		mode: directLake
+		source
+			entityName: fact_purchases
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

@@ -1,0 +1,104 @@
+table fact_sales_budget
+	lineageTag: 9216fbab-c594-4962-8889-5c5bb6c03f64
+	sourceLineageTag: [dbo].[fact_sales_budget]
+
+	measure 'Sales Budget' =
+			
+			IF (
+			    ISFILTERED ( dim_stock_item ) || ISFILTERED ( dim_customer ),
+			    BLANK (),
+			    SUM ( fact_sales_budget[budget_amount] )
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Budget
+		lineageTag: d33806e2-652f-4633-8e4c-d4931717bd7a
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales vs Budget' = [Total Sales] - [Sales Budget]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Budget
+		lineageTag: 542f4442-fc94-4c1f-a344-569ff73fa8fa
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales vs Budget %' = DIVIDE ( [Sales vs Budget], [Sales Budget] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Budget
+		lineageTag: 38a1a0c7-720f-4ef7-9fe0-a96afe753714
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	column month_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6850d072-f5a9-4399-874d-6777c8848d36
+		sourceLineageTag: month_date_key
+		summarizeBy: none
+		sourceColumn: month_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_group_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fcbf00a1-41db-4f21-bded-d482502ace6d
+		sourceLineageTag: stock_group_key
+		summarizeBy: none
+		sourceColumn: stock_group_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_territory_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cfc2b4c-40ec-4ff9-bb19-6f72442a1e95
+		sourceLineageTag: sales_territory_key
+		summarizeBy: none
+		sourceColumn: sales_territory_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_amount
+		dataType: double
+		lineageTag: 41f30e18-10c3-470a-bd37-94775cf6e098
+		sourceLineageTag: budget_amount
+		summarizeBy: sum
+		sourceColumn: budget_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales_budget = entity
+		mode: directLake
+		source
+			entityName: fact_sales_budget
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

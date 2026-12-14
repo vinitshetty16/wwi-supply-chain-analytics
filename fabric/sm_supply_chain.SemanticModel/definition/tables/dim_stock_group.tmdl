@@ -1,0 +1,45 @@
+table dim_stock_group
+	lineageTag: cdc6bf10-8bef-4cb4-a94d-c3f9e50556bb
+	sourceLineageTag: [dbo].[dim_stock_group]
+
+	column stock_group_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 957c36c9-07d7-43fc-9435-b2104d5c1f7e
+		sourceLineageTag: stock_group_key
+		summarizeBy: none
+		sourceColumn: stock_group_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_group_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 12d0b7da-938b-4d28-baf9-f54bc95e7b25
+		sourceLineageTag: stock_group_id
+		summarizeBy: none
+		sourceColumn: stock_group_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column stock_group_name
+		dataType: string
+		lineageTag: 8eed6793-47d8-47dd-87c2-a7c4c40f7919
+		sourceLineageTag: stock_group_name
+		summarizeBy: none
+		sourceColumn: stock_group_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stock_group = entity
+		mode: directLake
+		source
+			entityName: dim_stock_group
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

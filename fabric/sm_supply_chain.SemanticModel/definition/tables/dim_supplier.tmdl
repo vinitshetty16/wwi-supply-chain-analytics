@@ -1,0 +1,83 @@
+table dim_supplier
+	lineageTag: 58edb4af-e1f1-4edb-b130-36fa77d83d8d
+	sourceLineageTag: [dbo].[dim_supplier]
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a75a24b3-77ff-4ca4-b07f-11a6bf7e335f
+		sourceLineageTag: supplier_key
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 91f14176-52d6-4674-bed1-94ae0b7c75e2
+		sourceLineageTag: supplier_id
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: db946861-3965-45be-87a6-62f6c63c26a8
+		sourceLineageTag: supplier_name
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_category
+		dataType: string
+		lineageTag: 9dec9263-ae1c-428e-ac70-707fa2266a73
+		sourceLineageTag: supplier_category
+		summarizeBy: none
+		sourceColumn: supplier_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 56607f7d-f9ca-48b0-80d4-de962503b81a
+		sourceLineageTag: contract_lead_time_days
+		summarizeBy: none
+		sourceColumn: contract_lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column minimum_order_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: dc8428c5-4b08-4625-9b0b-f188f0d78090
+		sourceLineageTag: minimum_order_quantity
+		summarizeBy: none
+		sourceColumn: minimum_order_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_target_pct
+		dataType: double
+		lineageTag: 568be395-a1bd-42d1-b327-47119a6cc0cd
+		sourceLineageTag: on_time_target_pct
+		summarizeBy: none
+		sourceColumn: on_time_target_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_supplier = entity
+		mode: directLake
+		source
+			entityName: dim_supplier
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

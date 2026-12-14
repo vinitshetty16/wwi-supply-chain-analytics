@@ -1,0 +1,124 @@
+table dim_stock_item
+	lineageTag: 4ed022ca-cc60-4aeb-99a5-9289777f58ac
+	sourceLineageTag: [dbo].[dim_stock_item]
+
+	column stock_item_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 491c128a-87f1-4a02-8df3-d8ad251c6344
+		sourceLineageTag: stock_item_key
+		summarizeBy: none
+		sourceColumn: stock_item_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 936377c8-3d43-406c-bcb4-93aff4bee76d
+		sourceLineageTag: stock_item_id
+		summarizeBy: none
+		sourceColumn: stock_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_item_name
+		dataType: string
+		lineageTag: e34cf263-9c84-4db4-a188-dab3bdfa0b80
+		sourceLineageTag: stock_item_name
+		summarizeBy: none
+		sourceColumn: stock_item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_group_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2b250f2f-c825-466a-a4f7-197a4f58385a
+		sourceLineageTag: stock_group_key
+		summarizeBy: none
+		sourceColumn: stock_group_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 268aab8b-7110-416c-b122-10b1a8fe999e
+		sourceLineageTag: supplier_name
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: cded3b46-676f-46d7-a5ef-53607b20d1bb
+		sourceLineageTag: color
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 36563fb3-6343-4668-8a28-9acf7bd7b293
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: fd4a6629-2d4d-454c-84fd-127909fc79b7
+		sourceLineageTag: lead_time_days
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_per_outer
+		dataType: int64
+		formatString: 0
+		lineageTag: 8501699c-aaba-4e5f-ab1f-9825967f64e7
+		sourceLineageTag: quantity_per_outer
+		summarizeBy: sum
+		sourceColumn: quantity_per_outer
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: ecea06b6-9b45-4fc5-b2fd-49763380241e
+		sourceLineageTag: unit_price
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_chiller_stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0c4ea7e5-f87d-4439-9159-206a40cd41fe
+		sourceLineageTag: is_chiller_stock
+		summarizeBy: none
+		sourceColumn: is_chiller_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stock_item = entity
+		mode: directLake
+		source
+			entityName: dim_stock_item
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

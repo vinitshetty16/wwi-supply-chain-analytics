@@ -1,0 +1,113 @@
+table dim_customer
+	lineageTag: 3dd0ea53-f7d0-4432-88e3-8cd0c760040d
+	sourceLineageTag: [dbo].[dim_customer]
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d593ba93-bed7-4517-aebe-ac304cc66116
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1850588c-d23b-4e78-8322-c0fb728f7870
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column customer_name
+		dataType: string
+		lineageTag: 4d357034-4223-4c5e-944c-d9d1976b02cd
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_category
+		dataType: string
+		lineageTag: 0711a120-1678-44c2-8ec2-db92f820ef8a
+		sourceLineageTag: customer_category
+		summarizeBy: none
+		sourceColumn: customer_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column buying_group
+		dataType: string
+		lineageTag: 6497130a-04c9-4f1f-b95a-df928a7d0638
+		sourceLineageTag: buying_group
+		summarizeBy: none
+		sourceColumn: buying_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_city
+		dataType: string
+		lineageTag: ad712479-7cac-4867-9f5a-b62e543fdfaf
+		sourceLineageTag: delivery_city
+		summarizeBy: none
+		sourceColumn: delivery_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_province
+		dataType: string
+		lineageTag: 9db4ea1a-cc64-4f64-abaa-1ed43e2d3c6c
+		sourceLineageTag: state_province
+		summarizeBy: none
+		sourceColumn: state_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_territory_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5546772-ce21-4279-95ad-0cf1d5bae10d
+		sourceLineageTag: sales_territory_key
+		summarizeBy: none
+		sourceColumn: sales_territory_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 85028d21-eb80-4f46-a7e1-8496faeaff0b
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_opened_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7094449d-680f-4b6d-a9d4-73c7ad3c53ac
+		sourceLineageTag: account_opened_date
+		summarizeBy: none
+		sourceColumn: account_opened_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

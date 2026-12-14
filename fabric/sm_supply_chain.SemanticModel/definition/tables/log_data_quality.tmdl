@@ -1,0 +1,114 @@
+table log_data_quality
+	lineageTag: ee5e975b-998a-4b2b-8ee8-ab2d7499c83d
+	sourceLineageTag: [dbo].[log_data_quality]
+
+	measure 'DQ Last Run' = MAX ( log_data_quality[run_at] )
+		formatString: dd mmm yyyy hh:nn
+		displayFolder: Data Quality
+		lineageTag: 0e9c4f3b-e5b6-4fef-bb92-9dab71ee4966
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'DQ Checks Failed' =
+			
+			VAR LastRun = MAX ( log_data_quality[run_at] )
+			RETURN
+			    CALCULATE ( COUNTROWS ( log_data_quality ),
+			                log_data_quality[run_at] = LastRun,
+			                log_data_quality[status] <> "pass" )
+		formatString: 0
+		displayFolder: Data Quality
+		lineageTag: b3772113-b123-4eb8-a56f-1f2bd03560e0
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	column run_id
+		dataType: string
+		lineageTag: 51492dde-492c-4eec-bddf-24dae6b10ff3
+		sourceLineageTag: run_id
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e4678277-3216-4196-bada-e7d4ce8d02c0
+		sourceLineageTag: run_at
+		summarizeBy: none
+		sourceColumn: run_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: 7665e80b-0cda-4fc9-baef-d0710e0dfb47
+		sourceLineageTag: check_name
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column table_name
+		dataType: string
+		lineageTag: 838be79c-ddd2-4862-aad1-041910ec76c7
+		sourceLineageTag: table_name
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 232f2ba0-c3db-45e4-a604-20afbafbe758
+		sourceLineageTag: severity
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_checked
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bb86c62-1e5a-4cf2-a1e5-e49c14f55615
+		sourceLineageTag: rows_checked
+		summarizeBy: sum
+		sourceColumn: rows_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_failed
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ad575c6-5abf-4c20-a078-7dd4d32a37e3
+		sourceLineageTag: rows_failed
+		summarizeBy: sum
+		sourceColumn: rows_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 1bc4189c-08bd-405c-9bb6-49f8a32e0c57
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition log_data_quality = entity
+		mode: directLake
+		source
+			entityName: log_data_quality
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

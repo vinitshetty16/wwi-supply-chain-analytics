@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - lh_gold"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit","DaxQueryView_Desktop"]
+
+ref table dim_customer
+ref table dim_date
+ref table dim_sales_territory
+ref table dim_stock_group
+ref table dim_stock_item
+ref table dim_supplier
+ref table fact_order_lines
+ref table fact_purchases
+ref table fact_sales
+ref table fact_sales_budget
+ref table fact_stock_snapshot
+ref table log_data_quality
+

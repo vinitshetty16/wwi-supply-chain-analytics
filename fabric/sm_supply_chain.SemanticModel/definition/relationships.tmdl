@@ -1,0 +1,79 @@
+relationship 79ca8b56-663a-8853-1300-a56297775a74
+	fromColumn: fact_sales.invoice_date_key
+	toColumn: dim_date.date_key
+
+relationship 22cd9e06-ee49-7e6d-e93d-5ff1f7d0c770
+	fromColumn: fact_sales.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 765bf017-acc0-4088-7bd6-a67571ab00b4
+	fromColumn: fact_sales.stock_item_key
+	toColumn: dim_stock_item.stock_item_key
+
+relationship 86e78b75-813a-4fb5-49f2-e8af68ca34f4
+	fromColumn: fact_order_lines.order_date_key
+	toColumn: dim_date.date_key
+
+relationship 61cf75f7-426a-6c2c-b4ef-84f33540934c
+	isActive: false
+	fromColumn: fact_order_lines.expected_delivery_date_key
+	toColumn: dim_date.date_key
+
+relationship 16b88f29-1b1d-86b4-9c56-1bc68a4ce353
+	fromColumn: fact_order_lines.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 8c04756f-22b5-9857-f963-7473ef86df66
+	fromColumn: fact_order_lines.stock_item_key
+	toColumn: dim_stock_item.stock_item_key
+
+relationship 07b3c49f-5260-10fa-c378-013e5fb25243
+	fromColumn: fact_purchases.supplier_key
+	toColumn: dim_supplier.supplier_key
+
+relationship 20795a00-f173-5229-aac5-b863f77ce060
+	fromColumn: fact_purchases.stock_item_key
+	toColumn: dim_stock_item.stock_item_key
+
+relationship 9634aebf-aaf1-8978-547d-b78f1d645126
+	fromColumn: fact_purchases.order_date_key
+	toColumn: dim_date.date_key
+
+relationship f49876b2-dcad-9a58-2928-a6805b921628
+	isActive: false
+	fromColumn: fact_purchases.expected_delivery_date_key
+	toColumn: dim_date.date_key
+
+relationship c14bfb7d-50d7-002e-81a5-fdb976936e04
+	isActive: false
+	fromColumn: fact_purchases.last_receipt_date_key
+	toColumn: dim_date.date_key
+
+relationship 36879378-0718-e4c5-e4c0-927786c21ed1
+	fromColumn: fact_sales_budget.sales_territory_key
+	toColumn: dim_sales_territory.sales_territory_key
+
+relationship b9e71c7d-b28a-c056-c10f-8bc9d337ed86
+	fromColumn: fact_sales_budget.stock_group_key
+	toColumn: dim_stock_group.stock_group_key
+
+relationship 5cd0debe-11f2-c95e-d599-538bef52d575
+	fromColumn: fact_sales_budget.month_date_key
+	toColumn: dim_date.date_key
+
+relationship ca7e3d1a-548a-98a8-2bac-02b49affc807
+	fromColumn: fact_stock_snapshot.snapshot_date_key
+	toColumn: dim_date.date_key
+
+relationship 4903f060-d570-1939-6396-2a3293f6c0fb
+	fromColumn: fact_stock_snapshot.stock_item_key
+	toColumn: dim_stock_item.stock_item_id
+
+relationship 0ec012d9-a557-074e-ed0c-148a1c79e42c
+	fromColumn: dim_stock_item.stock_group_key
+	toColumn: dim_stock_group.stock_group_key
+
+relationship 8e010a35-01ef-8c3c-8a54-7da927a46b93
+	fromColumn: dim_customer.sales_territory_key
+	toColumn: dim_sales_territory.sales_territory_key
+
