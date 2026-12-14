@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_supply_chain"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd4271e2-90b2-bdc0-4e85-58b0de25b4d8"
+  }
+}

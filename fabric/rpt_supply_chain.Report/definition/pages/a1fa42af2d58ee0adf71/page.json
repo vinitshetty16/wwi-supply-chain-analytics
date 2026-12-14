@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "a1fa42af2d58ee0adf71",
+  "displayName": "Sales vs Budget",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

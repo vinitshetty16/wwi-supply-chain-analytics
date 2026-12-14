@@ -21,7 +21,7 @@ table log_data_quality
 			RETURN
 			    CALCULATE ( COUNTROWS ( log_data_quality ),
 			                log_data_quality[run_at] = LastRun,
-			                log_data_quality[status] <> "pass" )
+			                log_data_quality[status] <> "pass" ) + 0
 		formatString: 0
 		displayFolder: Data Quality
 		lineageTag: b3772113-b123-4eb8-a56f-1f2bd03560e0
