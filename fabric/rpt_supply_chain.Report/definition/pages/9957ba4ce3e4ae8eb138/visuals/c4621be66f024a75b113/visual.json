@@ -1,0 +1,197 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c4621be66f024a75b113",
+  "position": {
+    "x": 0,
+    "y": 78.991550076187835,
+    "z": 1,
+    "height": 150.8020501454495,
+    "width": 1910.1593018423605,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_stock_snapshot"
+                    }
+                  },
+                  "Property": "Items at Risk"
+                }
+              },
+              "queryRef": "fact_stock_snapshot.Items at Risk",
+              "nativeQueryRef": "Items at Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_stock_snapshot"
+                    }
+                  },
+                  "Property": "Items Below Reorder Level"
+                }
+              },
+              "queryRef": "fact_stock_snapshot.Items Below Reorder Level",
+              "nativeQueryRef": "Items Below Reorder Level"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_stock_snapshot"
+                    }
+                  },
+                  "Property": "Overstock Value"
+                }
+              },
+              "queryRef": "fact_stock_snapshot.Overstock Value",
+              "nativeQueryRef": "Overstock Value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_stock_snapshot"
+                    }
+                  },
+                  "Property": "Stock Value"
+                }
+              },
+              "queryRef": "fact_stock_snapshot.Stock Value",
+              "nativeQueryRef": "Stock Value"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 2,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "fact_stock_snapshot"
+                                    }
+                                  },
+                                  "Property": "Items at Risk"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "1D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#D85A30'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_stock_snapshot.Items at Risk"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c009d7b39d5e31d33025",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_stock_snapshot"
+              }
+            },
+            "Property": "Items at Risk"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "da92d476deb8ee37e44b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_stock_snapshot"
+              }
+            },
+            "Property": "Items Below Reorder Level"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bc4c9af6ef7c29040132",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_stock_snapshot"
+              }
+            },
+            "Property": "Overstock Value"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "42cebb3e5091dcd56fd7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_stock_snapshot"
+              }
+            },
+            "Property": "Stock Value"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

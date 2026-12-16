@@ -230,6 +230,19 @@
             ]
           }
         }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopRight'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
