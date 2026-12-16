@@ -33,6 +33,76 @@ table fact_purchases
 
 		changedProperty = DisplayFolder
 
+	measure 'Purchase Spend' = SUM ( fact_purchases[purchase_amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Suppliers
+		lineageTag: 2393c8e5-3474-4029-9796-71b79561cbba
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Purchase Lines' = COUNTROWS ( fact_purchases )
+		formatString: #,0
+		displayFolder: Suppliers
+		lineageTag: 2c433a34-7c9e-4034-a93f-ac0aee484a78
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Active Suppliers' =
+			
+			CALCULATE ( DISTINCTCOUNT ( fact_purchases[supplier_key] ),
+			            fact_purchases[supplier_key] <> -1 )
+		formatString: 0
+		displayFolder: Suppliers
+		lineageTag: 420e8a5d-39c6-4c08-b44a-682c8733a602
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Avg Lead Time (Days)' = AVERAGE ( fact_purchases[lead_time_days] )
+		formatString: 0.0
+		displayFolder: Suppliers
+		lineageTag: 00e63838-a0af-490e-8602-f4f307f1f72c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+	measure 'Max Lead Time (Days)' = MAX ( fact_purchases[lead_time_days] )
+		formatString: 0
+		displayFolder: Suppliers
+		lineageTag: 3414da44-3618-424c-a70a-65de3232a6f2
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+	measure 'Top Supplier Share %' =
+			
+			DIVIDE ( MAXX ( VALUES ( dim_supplier[supplier_name] ), [Purchase Spend] ),
+			         [Purchase Spend] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Suppliers
+		lineageTag: cf051231-0a47-4955-baa2-7bbb810b7c2f
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
 	column purchase_order_id
 		dataType: int64
 		formatString: 0
@@ -169,6 +239,33 @@ table fact_purchases
 		sourceLineageTag: is_late
 		summarizeBy: none
 		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_amount
+		dataType: double
+		isHidden
+		lineageTag: 2941fe86-3a94-4659-bc74-369ecc225331
+		sourceLineageTag: purchase_amount
+		summarizeBy: sum
+		sourceColumn: purchase_amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11253d7d-566d-4799-94b4-149d71f4b24c
+		sourceLineageTag: lead_time_days
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
