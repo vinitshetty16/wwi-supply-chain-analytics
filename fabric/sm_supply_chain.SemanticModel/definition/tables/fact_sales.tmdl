@@ -3,7 +3,7 @@ table fact_sales
 	sourceLineageTag: [dbo].[fact_sales]
 
 	measure 'Total Sales' = SUM ( fact_sales[sales_amount_ex_tax] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Sales
 		lineageTag: 78ac30a4-16f5-4fb2-b639-d2968032832f
 

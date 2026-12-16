@@ -51,11 +51,11 @@
                       "Entity": "fact_sales_budget"
                     }
                   },
-                  "Property": "Sales vs Budget %"
+                  "Property": "Sales vs Budget to Date %"
                 }
               },
-              "queryRef": "fact_sales_budget.Sales vs Budget %",
-              "nativeQueryRef": "Sales vs Budget %"
+              "queryRef": "fact_sales_budget.Sales vs Budget to Date %",
+              "nativeQueryRef": "Sales vs Budget to Date %"
             },
             {
               "field": {
@@ -185,6 +185,59 @@
           "selector": {
             "metadata": "fact_sales.Total Sales"
           }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 3,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "fact_sales_budget"
+                                    }
+                                  },
+                                  "Property": "Sales vs Budget to Date %"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "0D"
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#D85A30'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_sales_budget.Sales vs Budget to Date %"
+          }
         }
       ]
     },
@@ -268,20 +321,6 @@
               }
             },
             "Property": "Gross Margin %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "80bbc4b72a452af9bc57",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fact_sales_budget"
-              }
-            },
-            "Property": "Sales vs Budget %"
           }
         },
         "type": "Advanced"

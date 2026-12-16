@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "64efbbafe3ce9810c418",
+  "position": {
+    "x": 1601.3741515445352,
+    "y": 0,
+    "z": 1,
+    "height": 148.40836680980746,
+    "width": 296.81673361961492,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_sales_territory"
+                    }
+                  },
+                  "Property": "sales_territory"
+                }
+              },
+              "queryRef": "dim_sales_territory.sales_territory",
+              "nativeQueryRef": "sales_territory",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Territory'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4f758ce48917fbc7d010",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_sales_territory"
+              }
+            },
+            "Property": "sales_territory"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

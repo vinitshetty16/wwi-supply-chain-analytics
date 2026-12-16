@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "74ea3ef02b7b3e9052c9",
+  "position": {
+    "x": 1304.5574179249204,
+    "y": 0,
+    "z": 2,
+    "height": 148.40836680980746,
+    "width": 296.81673361961492,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_stock_group"
+                    }
+                  },
+                  "Property": "stock_group_name"
+                }
+              },
+              "queryRef": "dim_stock_group.stock_group_name",
+              "nativeQueryRef": "stock_group_name",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stock Group'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "89698da6fae7511905ac",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_stock_group"
+              }
+            },
+            "Property": "stock_group_name"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

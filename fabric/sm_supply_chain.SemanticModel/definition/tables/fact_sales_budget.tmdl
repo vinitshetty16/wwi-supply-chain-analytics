@@ -45,6 +45,56 @@ table fact_sales_budget
 
 		changedProperty = FormatString
 
+	measure 'Sales Budget to Date' =
+			
+			VAR LastKey = CALCULATE ( MAX ( fact_sales[invoice_date_key] ), REMOVEFILTERS () )
+			VAR LastMonth = INT ( LastKey / 100 )
+			VAR LastDay = DATE ( INT ( LastKey / 10000 ), MOD ( LastMonth, 100 ), MOD ( LastKey, 100 ) )
+			VAR Fraction = DIVIDE ( DAY ( LastDay ), DAY ( EOMONTH ( LastDay, 0 ) ) )
+			RETURN
+			    IF ( ISFILTERED ( dim_stock_item ) || ISFILTERED ( dim_customer ), BLANK (),
+			        SUMX ( fact_sales_budget,
+			            VAR M = INT ( fact_sales_budget[month_date_key] / 100 )
+			            RETURN SWITCH ( TRUE (),
+			                M < LastMonth, fact_sales_budget[budget_amount],
+			                M = LastMonth, fact_sales_budget[budget_amount] * Fraction,
+			                0 ) ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Budget
+		lineageTag: 5948abfe-7a4d-4ee7-9322-725ffe427c85
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales vs Budget to Date' = [Total Sales] - [Sales Budget to Date]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Budget
+		lineageTag: 7ea830e7-4be4-4176-96a0-2c2dff406a6c
+
+		changedProperty = Name
+
+		changedProperty = DisplayFolder
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales vs Budget to Date %' = DIVIDE ( [Sales vs Budget to Date], [Sales Budget to Date] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Budget
+		lineageTag: 5f4d9685-d325-4177-bc94-86535cde8bcd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = DisplayFolder
+
 	column month_date_key
 		dataType: int64
 		isHidden

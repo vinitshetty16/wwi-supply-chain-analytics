@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "81a0fdeb3d2e4cac031b",
+  "position": {
+    "x": 1060.4017176894306,
+    "y": 895.23756753012879,
+    "z": 6,
+    "height": 184.31361684443829,
+    "width": 859.33231749549793,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "log_data_quality"
+                    }
+                  },
+                  "Property": "DQ Last Run"
+                }
+              },
+              "queryRef": "log_data_quality.DQ Last Run",
+              "nativeQueryRef": "DQ Last Run"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "log_data_quality"
+                    }
+                  },
+                  "Property": "DQ Checks Failed"
+                }
+              },
+              "queryRef": "log_data_quality.DQ Checks Failed",
+              "nativeQueryRef": "DQ Checks Failed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Data status (UTC)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "435af7bafd9518aac85e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "log_data_quality"
+              }
+            },
+            "Property": "DQ Last Run"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f5425065558c8d4c2238",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "log_data_quality"
+              }
+            },
+            "Property": "DQ Checks Failed"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
