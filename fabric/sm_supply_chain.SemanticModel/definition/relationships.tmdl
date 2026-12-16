@@ -65,10 +65,6 @@ relationship ca7e3d1a-548a-98a8-2bac-02b49affc807
 	fromColumn: fact_stock_snapshot.snapshot_date_key
 	toColumn: dim_date.date_key
 
-relationship 4903f060-d570-1939-6396-2a3293f6c0fb
-	fromColumn: fact_stock_snapshot.stock_item_key
-	toColumn: dim_stock_item.stock_item_id
-
 relationship 0ec012d9-a557-074e-ed0c-148a1c79e42c
 	fromColumn: dim_stock_item.stock_group_key
 	toColumn: dim_stock_group.stock_group_key
@@ -76,4 +72,8 @@ relationship 0ec012d9-a557-074e-ed0c-148a1c79e42c
 relationship 8e010a35-01ef-8c3c-8a54-7da927a46b93
 	fromColumn: dim_customer.sales_territory_key
 	toColumn: dim_sales_territory.sales_territory_key
+
+relationship 96433201-81d1-042b-d1be-4a7f26d00d3d
+	fromColumn: fact_stock_snapshot.stock_item_key
+	toColumn: dim_stock_item.stock_item_key
 

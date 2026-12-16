@@ -20,7 +20,7 @@ table dim_stock_item
 		formatString: 0
 		lineageTag: 936377c8-3d43-406c-bcb4-93aff4bee76d
 		sourceLineageTag: stock_item_id
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: stock_item_id
 
 		annotation SummarizationSetBy = Automatic
