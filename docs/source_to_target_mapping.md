@@ -64,6 +64,8 @@ StockItemHoldings is loaded in full every day even though it has LastEditedWhen,
 | fact_sales | Invoice line | InvoiceLines joined to Invoices | 1, 4 |
 | fact_order_lines | Order line | OrderLines joined to Orders | 3 |
 | fact_purchases | Purchase order line | PurchaseOrderLines joined to PurchaseOrders | 2 |
+| fact_purchases | purchase_amount | Purchasing.PurchaseOrderLines | OrderedOuters × ExpectedUnitPricePerOuter, decimal(18,2) |
+| fact_purchases | lead_time_days | Purchasing.PurchaseOrders, PurchaseOrderLines | DATEDIFF(day, OrderDate, LastReceiptDate); null when not received |
 | fact_stock_snapshot | Stock item per day | StockItemHoldings, appended daily | 1, 5 |
 | fact_sales_budget | Month, stock group, territory | Sales budget workbook | 4 |
 

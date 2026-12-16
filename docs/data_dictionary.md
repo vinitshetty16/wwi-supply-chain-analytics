@@ -136,6 +136,8 @@ One row per purchase order line.
 | ordered_units | int | Units ordered (outers times units per outer) |
 | is_finalized | boolean | True when the line is closed in the source system |
 | is_late | boolean | True when goods arrived after the expected delivery date |
+| purchase_amount | decimal(18,2) | Ordered value of the line at expected price (USD) |
+| lead_time_days | int | Days from order to last receipt; null if not yet received |
 
 ### fact_stock_snapshot
 One row per stock item per day. Appended daily from the date the pipeline goes live.
@@ -206,5 +208,11 @@ Written in full once built under ticket #16. Shown in the report in Title Case.
 | Late Deliveries | Suppliers | Received lines after expected delivery date, by receipt date | Whole number |
 | DQ Last Run | Data Quality | Latest data quality run time (UTC) | dd mmm yyyy hh:nn |
 | DQ Checks Failed | Data Quality | Checks not passed in latest run; blank means zero | Whole number |
+| Purchase Spend | Suppliers | Sum of ordered value at expected price | Currency |
+| Purchase Lines | Suppliers | Count of purchase order lines | Whole number |
+| Active Suppliers | Suppliers | Distinct suppliers with purchase lines (excludes Unknown) | Whole number |
+| Avg Lead Time (Days) | Suppliers | Average days order to receipt, received lines only | Decimal 1 dp |
+| Max Lead Time (Days) | Suppliers | Longest days order to receipt | Whole number |
+| Top Supplier Share % | Suppliers | Largest single supplier's spend / total spend | % 1 dp |
 
 Stock measures are semi additive. They use the latest snapshot day only and must never be summed across dates.
