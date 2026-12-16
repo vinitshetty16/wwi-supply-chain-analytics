@@ -205,6 +205,8 @@ fact_purchases = (s("purchasing_purchase_order_lines")
             k("supplier_key"), k("stock_item_key"),
             "ordered_outers", "received_outers",
             (F.col("ordered_outers") * F.col("quantity_per_outer")).alias("ordered_units"),
+            (F.col("ordered_outers") * F.col("expected_unit_price_per_outer")).cast("decimal(18,2)").alias("purchase_amount"),  # new
+            F.datediff("last_receipt_date", "order_date").alias("lead_time_days"),  # new
             F.col("is_order_line_finalized").alias("is_finalized"),
             F.when(F.col("last_receipt_date").isNotNull(),
                    F.col("last_receipt_date") > F.col("expected_delivery_date")).alias("is_late")))
