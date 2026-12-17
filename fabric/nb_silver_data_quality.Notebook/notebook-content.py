@@ -83,6 +83,16 @@ log.write.mode("append").saveAsTable("log_data_quality")
 
 display(log.orderBy("status", "table_name"))
 
+# Data quality gate: stop the pipeline if any error severity check failed in this run
+failed_errors = log.filter("status = 'error'").select("check_name", "table_name", "rows_failed").collect()
+
+if failed_errors:
+    detail = "; ".join(f"{r.check_name} on {r.table_name} ({r.rows_failed} rows)" for r in failed_errors)
+    raise Exception(f"DATA QUALITY GATE FAILED: {len(failed_errors)} error checks failed. {detail}")
+
+warnings = log.filter("status = 'warning'").count()
+print(f"Data quality gate passed. Errors: 0. Warnings: {warnings}. run_id {run_id}")
+
 # METADATA ********************
 
 # META {
